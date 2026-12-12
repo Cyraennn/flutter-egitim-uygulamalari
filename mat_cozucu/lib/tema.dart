@@ -128,16 +128,27 @@ class GradyanButon extends StatelessWidget {
 
 /// Geçmiş listesinde, son çözülenler şeridinde ve çözüm başlığında dersin
 /// yanında gösterilen emoji. [ders] yapay zekadan gelir ("Fizik", "Tarih"...),
-/// yazımı her seferinde birebir aynı olmayabilir.
-///
-/// TODO(sen): Kendi eşleştirmeni yaz. Düşünmen gerekenler:
-///  - Model bazen "Türk Dili ve Edebiyatı", bazen "Edebiyat" diyebilir:
-///    tam eşleşme mi, `contains` ile parça eşleşmesi mi?
-///  - Hangi derslere ayrı emoji? (🧪 kimya, 🧬 biyoloji, 🌍 coğrafya, 📜 tarih…)
-///  - Tanımadığı bir ders gelirse varsayılan ne olsun?
+/// yazımı her seferinde birebir aynı olmayabilir; bu yüzden parça eşleşmesi
+/// kullanılır ("Türk Dili ve Edebiyatı" da "Edebiyat" da 📖 olur).
+/// Tanınmayan dersler için 📘 döner.
 String dersEmojisi(String ders) {
-  final d = ders.toLowerCase();
-  if (d.contains('matematik') || d.contains('geometri')) return '📐';
+  // Türkçe büyük İ/I harfleri toLowerCase ile doğru küçülmez; önce elle çevir.
+  final d = ders.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase();
+  const eslesmeler = <(List<String>, String)>[
+    (['matematik', 'geometri'], '📐'),
+    (['fizik'], '⚛️'),
+    (['kimya'], '🧪'),
+    (['biyoloji'], '🧬'),
+    (['edebiyat', 'türkçe', 'turkce', 'dil ve anlatım'], '📖'),
+    (['tarih', 'inkılap'], '📜'),
+    (['coğrafya', 'cografya'], '🌍'),
+    (['felsefe', 'psikoloji', 'sosyoloji', 'mantık'], '🤔'),
+    (['din'], '🕌'),
+    (['ingilizce', 'almanca', 'fransızca', 'arapça', 'english', 'yabancı dil'], '🌐'),
+  ];
+  for (final (anahtarlar, emoji) in eslesmeler) {
+    if (anahtarlar.any(d.contains)) return emoji;
+  }
   return '📘';
 }
 

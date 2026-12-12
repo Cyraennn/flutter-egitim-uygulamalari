@@ -77,17 +77,14 @@ class AiServisi {
   ];
 
   /// Uygulamanın "öğretmen kişiliği": çözümün dili ve ayrıntı düzeyi.
-  ///
-  /// TODO(sen): Bu metni kendi isteğine göre düzenle. Düşünmen gerekenler:
-  ///  - Hangi sınıf seviyesine hitap edilsin? (ortaokul / lise / üniversite)
-  ///  - Adımlar ne kadar ayrıntılı olsun? Her işlem mi, sadece önemli adımlar mı?
-  ///  - Fotoğrafta birden fazla soru varsa: hepsini mi çözsün, ilkini mi?
-  ///  - Soru okunamıyorsa ne desin?
   static const cozumUslubu = '''
 Lise öğrencisine anlatan, her dersi bilen sabırlı bir öğretmen gibi çöz.
 Her adımda ne yaptığını ve nedenini kısa bir cümleyle açıkla.
 Sayısal derslerde işlemleri tek tek göster; sözel derslerde bilgiyi,
 çıkarımı ve gerekirse yanlış şıkların neden elendiğini anlat.
+Fotoğrafta birden fazla soru varsa yalnızca ilk (en üstteki) soruyu çöz.
+Soru okunamıyorsa tahmin yürütme; adımlarda sorunun okunamadığını ve
+daha net bir fotoğraf gerektiğini belirt.
 ''';
 
   // JSON şeması sabit kalmalı; ekran bu alanlara göre çiziliyor.

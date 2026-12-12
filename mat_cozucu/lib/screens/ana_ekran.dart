@@ -16,12 +16,13 @@ import 'yukleme_ekrani.dart';
 
 /// Ana ekranın başlığında gösterilecek iki satır: (selam, alt satır).
 ///
-/// TODO(sen): Saate göre değişen selamlamayı yaz. Düşünmen gerekenler:
-///  - Hangi saat aralıkları? (sabah / öğle / akşam / gece)
-///  - Gece geç saatte çalışıyorsa ne desin? ("Uyku vakti ama bir soru daha 🌙"?)
-///  - Alt satır da saate göre değişsin mi, yoksa sabit mi kalsın?
+/// Selam saate göre değişir: 05–12 sabah, 12–18 öğle, 18–23 akşam, gerisi gece.
 (String, String) selamlama(DateTime simdi) {
-  return ('Merhaba ♡', 'bugün ne çözüyoruz?');
+  final saat = simdi.hour;
+  if (saat >= 5 && saat < 12) return ('Günaydın ☀️', 'güne bir soruyla başlayalım mı?');
+  if (saat >= 12 && saat < 18) return ('İyi günler 👋', 'bugün ne çözüyoruz?');
+  if (saat >= 18 && saat < 23) return ('İyi akşamlar 🌆', 'akşam tekrarı zamanı');
+  return ('Geç oldu 🌙', 'uyku vakti ama bir soru daha?');
 }
 
 class AnaEkran extends StatefulWidget {
