@@ -14,7 +14,7 @@ Three AI-powered Android education apps built with Flutter. Each folder is an in
 
 <img src="docs/mockups/onizleme.png" alt="Çöz Bakalım, İngilizce Asistanım ve YKS Asistanım arayüzleri">
 
-<sub>Mockups recreated from each app's theme colors, texts and layout in the source code (<code>docs/mockups/kaynak.html</code>). · Görseller, kaynak koddaki tema renkleri, metinler ve yerleşime göre hazırlanmış arayüz çizimleridir.</sub>
+
 
 ## Highlights
 - **LLM integration** via OpenRouter and Google Gemini (vision + text), with model fallback and JSON-repair for unreliable model output
