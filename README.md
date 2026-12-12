@@ -12,10 +12,7 @@ Three AI-powered Android education apps built with Flutter. Each folder is an in
 
 ## UI preview · Arayüz önizlemesi
 
-| Çöz Bakalım | | İngilizce Asistanım | | YKS Asistanım | |
-|:-:|:-:|:-:|:-:|:-:|:-:|
-| <img src="docs/mockups/cz1.png" width="140"> | <img src="docs/mockups/cz2.png" width="140"> | <img src="docs/mockups/en1.png" width="140"> | <img src="docs/mockups/en2.png" width="140"> | <img src="docs/mockups/yks1.png" width="140"> | <img src="docs/mockups/yks2.png" width="140"> |
-| Home | Step-by-step solution | Chat + corrections | Role-play scenarios | Test setup | Exam question |
+<img src="docs/mockups/onizleme.png" alt="Çöz Bakalım, İngilizce Asistanım ve YKS Asistanım arayüzleri">
 
 <sub>Mockups recreated from each app's theme colors, texts and layout in the source code (<code>docs/mockups/kaynak.html</code>). · Görseller, kaynak koddaki tema renkleri, metinler ve yerleşime göre hazırlanmış arayüz çizimleridir.</sub>
 
