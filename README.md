@@ -10,13 +10,14 @@ Three AI-powered Android education apps built with Flutter. Each folder is an in
 | **İngilizce Asistanım** (English Tutor) | [`ingilizce_asistani`](ingilizce_asistani) | English speaking practice adapted to the learner's CEFR level: text chat, voice conversation (speech-to-text + TTS), role-play scenarios, vocabulary flashcards and homework help from a photo. |
 | **YKS Asistanım** (Exam Prep Assistant) | [`yks_asistani`](yks_asistani) | Study assistant for Turkey's university entrance exam (TYT/AYT): photo/text Q&A, topic explanations, ÖSYM-style generated tests with net score and mistake tracking, chat with a PDF, and a voice tutor. |
 
-<!-- Screenshots: put PNGs in docs/ and uncomment.
-<p>
-  <img src="docs/coz-bakalim.png" width="230">
-  <img src="docs/ingilizce-asistanim.png" width="230">
-  <img src="docs/yks-asistanim.png" width="230">
-</p>
--->
+## UI preview · Arayüz önizlemesi
+
+| Çöz Bakalım | | İngilizce Asistanım | | YKS Asistanım | |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| <img src="docs/mockups/cz1.png" width="140"> | <img src="docs/mockups/cz2.png" width="140"> | <img src="docs/mockups/en1.png" width="140"> | <img src="docs/mockups/en2.png" width="140"> | <img src="docs/mockups/yks1.png" width="140"> | <img src="docs/mockups/yks2.png" width="140"> |
+| Home | Step-by-step solution | Chat + corrections | Role-play scenarios | Test setup | Exam question |
+
+<sub>Mockups recreated from each app's theme colors, texts and layout in the source code (<code>docs/mockups/kaynak.html</code>). · Görseller, kaynak koddaki tema renkleri, metinler ve yerleşime göre hazırlanmış arayüz çizimleridir.</sub>
 
 ## Highlights
 - **LLM integration** via OpenRouter and Google Gemini (vision + text), with model fallback and JSON-repair for unreliable model output

@@ -1,5 +1,8 @@
 # Çöz Bakalım — Snap & Solve
 
+<p><img src="../docs/mockups/cz1.png" width="230" alt="Home"> <img src="../docs/mockups/cz2.png" width="230" alt="Solution"></p>
+<sub>UI mockup · arayüz çizimi</sub>
+
 Photograph any exam question (math, physics, chemistry, literature, history, languages…), crop it, and get a step-by-step AI solution drawn on a grid-paper notebook.
 
 **Features**
