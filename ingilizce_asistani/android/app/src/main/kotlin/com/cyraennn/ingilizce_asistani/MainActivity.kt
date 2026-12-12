@@ -1,4 +1,4 @@
-package com.example.mat_cozucu
+package com.cyraennn.ingilizce_asistani
 
 import io.flutter.embedding.android.FlutterActivity
 
