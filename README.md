@@ -1,49 +1,21 @@
 # Flutter AI Education Apps · Flutter Yapay Zekâ Eğitim Uygulamaları
 
-Three AI-powered Android education apps built with Flutter. Each folder is an independent Flutter project.
+Three AI-powered Android education apps I built with Flutter. Each app lives in its own repository.
 
-> 🇹🇷 Türkçe açıklama aşağıda.
-
-| App | Folder | What it does |
-|---|---|---|
-| **Çöz Bakalım** (Snap & Solve) | [`mat_cozucu`](mat_cozucu) | Snap a photo of any exam question, crop it, and get a step-by-step solution rendered on a grid-paper notebook UI — with LaTeX math and auto-drawn geometry figures. Keeps a solution history. |
-| **İngilizce Asistanım** (English Tutor) | [`ingilizce_asistani`](ingilizce_asistani) | English speaking practice adapted to the learner's CEFR level: text chat, voice conversation (speech-to-text + TTS), role-play scenarios, vocabulary flashcards and homework help from a photo. |
-| **YKS Asistanım** (Exam Prep Assistant) | [`yks_asistani`](yks_asistani) | Study assistant for Turkey's university entrance exam (TYT/AYT): photo/text Q&A, topic explanations, ÖSYM-style generated tests with net score and mistake tracking, chat with a PDF, and a voice tutor. |
-
-## UI preview · Arayüz önizlemesi
+Flutter ile geliştirdiğim, yapay zekâ destekli üç Android eğitim uygulaması. Her uygulamanın kendi deposu var.
 
 <img src="docs/mockups/onizleme.png" alt="Çöz Bakalım, İngilizce Asistanım ve YKS Asistanım arayüzleri">
 
+| | App | What it does · Ne yapar |
+|:-:|---|---|
+| <img src="docs/mockups/cz1.png" width="90"> | **[Çöz Bakalım](https://github.com/Cyraennn/coz-bakalim)**<br>Snap & Solve | Photo of any exam question → step-by-step AI solution on a notebook-style UI, with LaTeX math and auto-drawn geometry figures.<br>Soru fotoğrafını adım adım çözer; formül ve geometri şekli çizer. |
+| <img src="docs/mockups/en1.png" width="90"> | **[İngilizce Asistanım](https://github.com/Cyraennn/ingilizce-asistanim)**<br>English Tutor | CEFR-adapted English practice: chat with corrections, voice conversation, role-play scenarios, flashcards, homework help.<br>Seviyeye göre yazılı/sesli İngilizce pratik, senaryolar, kelime kartları. |
+| <img src="docs/mockups/yks1.png" width="90"> | **[YKS Asistanım](https://github.com/Cyraennn/yks-asistanim)**<br>Exam Prep | TYT/AYT assistant: photo/text Q&A, topic lessons, ÖSYM-style tests with net score, chat with PDF, voice tutor.<br>Soru asistanı, konu anlatımı, net hesaplı test, PDF ve sesli öğretmen. |
 
+## Common stack · Ortak teknolojiler
+Flutter · Dart 3 · OpenRouter / Google Gemini (vision + text) · speech_to_text · flutter_tts · shared_preferences · image_picker
 
-## Highlights
-- **LLM integration** via OpenRouter and Google Gemini (vision + text), with model fallback and JSON-repair for unreliable model output
-- **No secrets in code** — API keys are injected at build time with `--dart-define`
-- **Custom rendering**: LaTeX (`flutter_math_fork`), geometry figures drawn with `CustomPainter`, notebook-style UI
-- **Voice**: `speech_to_text` + `flutter_tts`
-- **Tests**: unit, widget and golden tests (`mat_cozucu/test`)
+- API keys are never committed — injected at build time with `--dart-define`
+- Unit, widget and golden tests
 
-## Tech stack
-Flutter · Dart 3 · OpenRouter / Gemini API · http · shared_preferences · image_picker · crop_your_image · pdfrx · speech_to_text · flutter_tts
-
-## Run
-```bash
-cd <app_folder>
-flutter pub get
-flutter run --dart-define=OPENROUTER_API_KEY=sk-or-...
-# Çöz Bakalım also accepts: --dart-define=GEMINI_API_KEY=...
-flutter test
-```
-On Windows, `tool/apk_derle.ps1` builds a release APK into `dist/` (reads the key from an env var or the git-ignored `.openrouter_anahtar` file).
-
----
-
-## 🇹🇷 Türkçe
-
-Flutter ile yazılmış, yapay zekâ destekli üç Android eğitim uygulaması:
-
-- **Çöz Bakalım** — Soru fotoğrafını kırpar, yapay zekâ ile kareli defter görünümünde adım adım çözer; formülleri LaTeX ile, geometri şekillerini otomatik çizer; geçmişi saklar.
-- **İngilizce Asistanım** — CEFR seviyesine göre yazılı/sesli İngilizce konuşma pratiği, senaryolar, kelime kartları ve fotoğraftan ödev yardımı.
-- **YKS Asistanım** — TYT/AYT için fotoğraflı/yazılı soru asistanı, konu anlatımı, ÖSYM tarzı test (net hesabı ve yanlış takibi), PDF ile sohbet ve sesli öğretmen.
-
-API anahtarları koda yazılmaz; derlerken `--dart-define` ile verilir. Çalıştırma komutları yukarıdadır.
+<sub>Images are UI mockups recreated from each app's source code. · Görseller, uygulamaların kaynak kodundaki tasarıma göre hazırlanmış arayüz çizimleridir.</sub>
